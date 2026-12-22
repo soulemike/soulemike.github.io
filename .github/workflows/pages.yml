@@ -1,0 +1,80 @@
+# Draft for soulemike/soulemike.github.io, not for the pack repository.
+# Switch Pages from the generated branch build to GitHub Actions to use this.
+name: Publish Pages with the VBR sample
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 */6 * * *' # Every six hours, UTC.
+  workflow_dispatch:
+  repository_dispatch:
+    types: [vbr-sample-updated]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+
+      - name: Build the existing Jekyll blog
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Check the blog and custom domain
+        run: |
+          test -s _site/index.html
+          grep -Fxq 'log.noworseoff.com' CNAME
+          install -m 0644 CNAME _site/CNAME
+
+      - name: Fetch the sanitized VBR sample
+        shell: bash
+        env:
+          SAMPLE_URL: https://raw.githubusercontent.com/soulemike/maester-pack-veeam-backup-replication/main/samples/veeam-lab-sample.html
+        run: |
+          set -euo pipefail
+          report=$(mktemp)
+          trap 'rm -f -- "$report"' EXIT
+          curl --fail --silent --show-error --proto '=https' --retry 2 \
+            --connect-timeout 10 --max-time 30 --retry-max-time 90 \
+            --max-filesize 2097152 --output "$report" "$SAMPLE_URL"
+
+          # Catch an unexpected response before replacing the deployed artifact.
+          # This is a format check, not a security review of the upstream HTML.
+          grep -Fq '<!DOCTYPE html>' "$report"
+          grep -Fq 'id="maester-report-data"' "$report"
+          install -D -m 0644 "$report" _site/samples/veeam-lab-sample.html
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the full site
+        id: deployment
+        uses: actions/deploy-pages@v4
