@@ -233,7 +233,15 @@ Those abstractions are useful until we need to understand exactly which security
 
 At that point, knowing that an application "uses LDAP" isn't enough.
 
-We need to know
+We need to know how it connects, how it authenticates, what protects the communication, which cryptographic components it depends on, and whether those protections are actually enforced.
+
+That knowledge supports better decisions today about LDAP signing, channel binding, certificates, and legacy authentication.
+
+It also provides a foundation for understanding what post-quantum modernization will require.
+
+My view is that organizations should start building this visibility now, even if their broader post-quantum transition is still years away.
+
+The hardest part of cryptographic modernization may not be deploying new algorithms. It will likely be discovering how the old ones are actually being used.
 
 ### Appendix
 
