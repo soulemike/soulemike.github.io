@@ -16,8 +16,7 @@ LDAP originated as a lightweight alternative to the Directory Access Protocol (D
 
 Over time, LDAP evolved into a standardized protocol with well-defined operations for searching, modifying, and authenticating against directory services.
 
-<img width="100%" alt="From X.500 and DAP to Active Directory, slide 3" src="https://github.com/user-attachments/assets/42b67d69-9650-40d3-9d77-7fc645fad827" />
-
+<img width="100%" alt="From X.500 and DAP to Active Directory, slide 3" src="https://github.com/user-attachments/assets/0916d1f6-ce89-43f4-94c9-f21c8d19f175" />
 
 Microsoft adopted LDAP as a primary interface for Active Directory, but the implementation extends well beyond the protocol itself.
 
