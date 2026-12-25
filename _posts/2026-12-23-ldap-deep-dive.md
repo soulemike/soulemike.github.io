@@ -16,7 +16,7 @@ LDAP originated as a lightweight alternative to the Directory Access Protocol (D
 
 Over time, LDAP evolved into a standardized protocol with well-defined operations for searching, modifying, and authenticating against directory services.
 
-<img width="100%" alt="From X.500 and DAP to Active Directory, slide 3" src="https://github.com/user-attachments/assets/0916d1f6-ce89-43f4-94c9-f21c8d19f175" />
+<a href="https://github.com/user-attachments/assets/0916d1f6-ce89-43f4-94c9-f21c8d19f175" target="_blank" rel="noopener noreferrer"><img width="100%" alt="From X.500 and DAP to Active Directory, slide 3" src="https://github.com/user-attachments/assets/0916d1f6-ce89-43f4-94c9-f21c8d19f175" /></a>
 
 Microsoft adopted LDAP as a primary interface for Active Directory, but the implementation extends well beyond the protocol itself.
 
@@ -26,7 +26,7 @@ This creates an important distinction between understanding the LDAP standard an
 
 | LDAP standards | Active Directory implementation |
 |:---:|:---:|
-| <img width="100%" alt="The RFC trail, slide 5" src="https://github.com/user-attachments/assets/42362124-af6d-447d-b0e2-ec60efaa88f3" /> | <img width="100%" alt="Microsoft Open Specifications, slide 6" src="https://github.com/user-attachments/assets/26596c7b-9d95-4911-a3e2-a0531a4efe5c" /> |
+| <a href="https://github.com/user-attachments/assets/42362124-af6d-447d-b0e2-ec60efaa88f3" target="_blank" rel="noopener noreferrer"><img width="100%" alt="The RFC trail, slide 5" src="https://github.com/user-attachments/assets/42362124-af6d-447d-b0e2-ec60efaa88f3" /></a> | <a href="https://github.com/user-attachments/assets/26596c7b-9d95-4911-a3e2-a0531a4efe5c" target="_blank" rel="noopener noreferrer"><img width="100%" alt="Microsoft Open Specifications, slide 6" src="https://github.com/user-attachments/assets/26596c7b-9d95-4911-a3e2-a0531a4efe5c" /></a> |
 
 RFC 4511 describes LDAP protocol operations. Microsoft's Active Directory Technical Specification (MS-ADTS) describes how those operations behave within Active Directory, including implementation-specific functionality.
 
@@ -44,7 +44,7 @@ It certainly addresses an important part of it, but the connection itself has se
 
 | Connection methods | Protocol stack |
 |:---:|:---:|
-| <img width="100%" alt="LDAP, LDAPS and StartTLS, slide 7" src="https://github.com/user-attachments/assets/5e9f4992-d4b3-47b2-a517-0f46dc9dc0cc" /> | <img width="100%" alt="LDAP mapped to the OSI stack, slide 8" src="https://github.com/user-attachments/assets/f9e068b1-b771-4aab-a05d-efaa521a6e07" /> |
+| <a href="https://github.com/user-attachments/assets/5e9f4992-d4b3-47b2-a517-0f46dc9dc0cc" target="_blank" rel="noopener noreferrer"><img width="100%" alt="LDAP, LDAPS and StartTLS, slide 7" src="https://github.com/user-attachments/assets/5e9f4992-d4b3-47b2-a517-0f46dc9dc0cc" /></a> | <a href="https://github.com/user-attachments/assets/f9e068b1-b771-4aab-a05d-efaa521a6e07" target="_blank" rel="noopener noreferrer"><img width="100%" alt="LDAP mapped to the OSI stack, slide 8" src="https://github.com/user-attachments/assets/f9e068b1-b771-4aab-a05d-efaa521a6e07" /></a> |
 
 Consider three mechanisms:
 
@@ -54,7 +54,7 @@ Consider three mechanisms:
 
 These mechanisms address different threats.
 
-<img width="100%" alt="Signing, sealing, TLS and channel binding, slide 15" src="https://github.com/user-attachments/assets/d4afa5e5-6688-4dd3-98d8-4730d7d107ce" />
+<a href="https://github.com/user-attachments/assets/d4afa5e5-6688-4dd3-98d8-4730d7d107ce" target="_blank" rel="noopener noreferrer"><img width="100%" alt="Signing, sealing, TLS and channel binding, slide 15" src="https://github.com/user-attachments/assets/d4afa5e5-6688-4dd3-98d8-4730d7d107ce" /></a>
 
 A client connecting over TLS may have an encrypted transport, but that alone doesn't establish whether the authentication exchange is adequately protected against relay attacks.
 
@@ -84,7 +84,7 @@ Windows has multiple certificate stores, and Active Directory Domain Services ha
 
 | Certificate stores | Certificate selection |
 |:---:|:---:|
-| <img width="100%" alt="Local machine and NTDS certificate stores, slide 18" src="https://github.com/user-attachments/assets/2021b1f4-f78c-4e21-a6c2-c20188d92f13" /> | <img width="100%" alt="How a domain controller selects its LDAPS certificate, slide 19" src="https://github.com/user-attachments/assets/3ecf1b30-dadb-4750-ac1e-c0aefdd81225" /> |
+| <a href="https://github.com/user-attachments/assets/2021b1f4-f78c-4e21-a6c2-c20188d92f13" target="_blank" rel="noopener noreferrer"><img width="100%" alt="Local machine and NTDS certificate stores, slide 18" src="https://github.com/user-attachments/assets/2021b1f4-f78c-4e21-a6c2-c20188d92f13" /></a> | <a href="https://github.com/user-attachments/assets/3ecf1b30-dadb-4750-ac1e-c0aefdd81225" target="_blank" rel="noopener noreferrer"><img width="100%" alt="How a domain controller selects its LDAPS certificate, slide 19" src="https://github.com/user-attachments/assets/3ecf1b30-dadb-4750-ac1e-c0aefdd81225" /></a> |
 
 Certificates may exist in the local computer's personal store or the NTDS service's certificate store. Their placement, suitability, and selection can influence which certificate a domain controller presents.
 
@@ -118,7 +118,7 @@ This is why auditability matters.
 
 Before enforcing stricter LDAP requirements, organizations need to identify which clients are using insecure or incompatible connection methods.
 
-<img width="100%" alt="LDAP signing and channel binding enforcement, slide 21" src="https://github.com/user-attachments/assets/e6edaf41-2a44-4ce2-8717-d5cb970c28ff" />
+<a href="https://github.com/user-attachments/assets/e6edaf41-2a44-4ce2-8717-d5cb970c28ff" target="_blank" rel="noopener noreferrer"><img width="100%" alt="LDAP signing and channel binding enforcement, slide 21" src="https://github.com/user-attachments/assets/e6edaf41-2a44-4ce2-8717-d5cb970c28ff" /></a>
 
 Domain controller diagnostic events, including those associated with LDAP signing and channel binding, can help expose these dependencies.
 
@@ -162,7 +162,7 @@ That creates a potential modernization path as operating systems and cryptograph
 
 | Windows post-quantum capabilities | LDAP and Kerberos dependencies |
 |:---:|:---:|
-| <img width="100%" alt="Post-quantum cryptography in Windows, slide 28" src="https://github.com/user-attachments/assets/b5917fd2-36f6-4e02-88d7-c3225d444980" /> | <img width="100%" alt="Post-quantum gaps in LDAP and Kerberos, slide 29" src="https://github.com/user-attachments/assets/13ebd414-8c9c-4236-92b4-8d5eaf6dadd3" /> |
+| <a href="https://github.com/user-attachments/assets/b5917fd2-36f6-4e02-88d7-c3225d444980" target="_blank" rel="noopener noreferrer"><img width="100%" alt="Post-quantum cryptography in Windows, slide 28" src="https://github.com/user-attachments/assets/b5917fd2-36f6-4e02-88d7-c3225d444980" /></a> | <a href="https://github.com/user-attachments/assets/13ebd414-8c9c-4236-92b4-8d5eaf6dadd3" target="_blank" rel="noopener noreferrer"><img width="100%" alt="Post-quantum gaps in LDAP and Kerberos, slide 29" src="https://github.com/user-attachments/assets/13ebd414-8c9c-4236-92b4-8d5eaf6dadd3" /></a> |
 
 But LDAP can also use SASL authentication mechanisms, including Kerberos through SPNEGO, with signing or sealing applied at the authentication layer.
 
@@ -190,7 +190,7 @@ Tools such as Apache Directory Studio, LDP, PowerShell, and LDIF utilities provi
 
 | Directory exploration | Directory queries and exports |
 |:---:|:---:|
-| <img width="100%" alt="Apache Directory Studio, slide 24" src="https://github.com/user-attachments/assets/d382dfa7-917b-4b02-9d1b-1c52f1fd2a9c" /> | <img width="100%" alt="LDIF and PowerShell, slide 25" src="https://github.com/user-attachments/assets/27fdafd1-66f7-447f-b89b-d162481100c8" /> |
+| <a href="https://github.com/user-attachments/assets/d382dfa7-917b-4b02-9d1b-1c52f1fd2a9c" target="_blank" rel="noopener noreferrer"><img width="100%" alt="Apache Directory Studio, slide 24" src="https://github.com/user-attachments/assets/d382dfa7-917b-4b02-9d1b-1c52f1fd2a9c" /></a> | <a href="https://github.com/user-attachments/assets/27fdafd1-66f7-447f-b89b-d162481100c8" target="_blank" rel="noopener noreferrer"><img width="100%" alt="LDIF and PowerShell, slide 25" src="https://github.com/user-attachments/assets/27fdafd1-66f7-447f-b89b-d162481100c8" /></a> |
 
 Windows event logging and directory diagnostics can help identify authentication patterns, legacy protocol usage, and problematic clients.
 
@@ -206,7 +206,7 @@ For example, an organization investigating LDAP signing dependencies could:
 
 | Diagnostic logging | Cross-domain investigation |
 |:---:|:---:|
-| <img width="100%" alt="LDAP diagnostic logging, slide 22" src="https://github.com/user-attachments/assets/d88370a1-adee-4abe-9ed0-72a2fd1a7b0c" /> | <img width="100%" alt="Hunting authentication events across domains, slide 23" src="https://github.com/user-attachments/assets/a4a2afd4-390c-4f8b-b28b-7416e99f7fb5" /> |
+| <a href="https://github.com/user-attachments/assets/d88370a1-adee-4abe-9ed0-72a2fd1a7b0c" target="_blank" rel="noopener noreferrer"><img width="100%" alt="LDAP diagnostic logging, slide 22" src="https://github.com/user-attachments/assets/d88370a1-adee-4abe-9ed0-72a2fd1a7b0c" /></a> | <a href="https://github.com/user-attachments/assets/a4a2afd4-390c-4f8b-b28b-7416e99f7fb5" target="_blank" rel="noopener noreferrer"><img width="100%" alt="Hunting authentication events across domains, slide 23" src="https://github.com/user-attachments/assets/a4a2afd4-390c-4f8b-b28b-7416e99f7fb5" /></a> |
 
 This approach also creates information that will be useful beyond the immediate LDAP hardening effort.
 
@@ -244,31 +244,26 @@ The hardest part of cryptographic modernization may not be deploying new algorit
 
 ### Appendix
 
-<img width="100%" alt="How AD DS bent LDAP to fit Windows" src="https://github.com/user-attachments/assets/f553b720-01b8-4fa7-b0d3-c3888979e764" />
+<a href="https://github.com/user-attachments/assets/f553b720-01b8-4fa7-b0d3-c3888979e764" target="_blank" rel="noopener noreferrer"><img width="100%" alt="How AD DS bent LDAP to fit Windows" src="https://github.com/user-attachments/assets/f553b720-01b8-4fa7-b0d3-c3888979e764" /></a>
 
-<img width="100%" alt="Zoom in: which client path to a DC" src="https://github.com/user-attachments/assets/b37acf6e-4668-4034-8eb3-018c98d8cc8b" />
+<a href="https://github.com/user-attachments/assets/b37acf6e-4668-4034-8eb3-018c98d8cc8b" target="_blank" rel="noopener noreferrer"><img width="100%" alt="Zoom in: which client path to a DC" src="https://github.com/user-attachments/assets/b37acf6e-4668-4034-8eb3-018c98d8cc8b" /></a>
 
-<img width="100%" alt="Zoom in again: what Windows does" src="https://github.com/user-attachments/assets/abfa0083-5d1a-486c-a235-85182883878e" />
+<a href="https://github.com/user-attachments/assets/abfa0083-5d1a-486c-a235-85182883878e" target="_blank" rel="noopener noreferrer"><img width="100%" alt="Zoom in again: what Windows does" src="https://github.com/user-attachments/assets/abfa0083-5d1a-486c-a235-85182883878e" /></a>
 
-<img width="100%" alt="Zoom in on the DC: how the server answers" src="https://github.com/user-attachments/assets/7aa8b1a9-940c-48d1-8f31-b995ba23fdc8" />
+<a href="https://github.com/user-attachments/assets/7aa8b1a9-940c-48d1-8f31-b995ba23fdc8" target="_blank" rel="noopener noreferrer"><img width="100%" alt="Zoom in on the DC: how the server answers" src="https://github.com/user-attachments/assets/7aa8b1a9-940c-48d1-8f31-b995ba23fdc8" /></a>
 
-<img width="100%" alt="Zoom in on authentication: who proves what" src="https://github.com/user-attachments/assets/be8a28df-b0e3-4797-9cd8-37eb8d3004a8" />
+<a href="https://github.com/user-attachments/assets/be8a28df-b0e3-4797-9cd8-37eb8d3004a8" target="_blank" rel="noopener noreferrer"><img width="100%" alt="Zoom in on authentication: who proves what" src="https://github.com/user-attachments/assets/be8a28df-b0e3-4797-9cd8-37eb8d3004a8" /></a>
 
-<img width="100%" alt="Binding: from anonymous to SPNEGO" src="https://github.com/user-attachments/assets/fb526b53-d92d-4a8b-98c9-877780c9b65e" />
+<a href="https://github.com/user-attachments/assets/fb526b53-d92d-4a8b-98c9-877780c9b65e" target="_blank" rel="noopener noreferrer"><img width="100%" alt="Binding: from anonymous to SPNEGO" src="https://github.com/user-attachments/assets/fb526b53-d92d-4a8b-98c9-877780c9b65e" /></a>
 
-<img width="100%" alt="Capturing a bind on the wire with PowerShell" src="https://github.com/user-attachments/assets/68a8b721-eaf8-4cc2-9c3c-5d683a23a5c3" />
+<a href="https://github.com/user-attachments/assets/68a8b721-eaf8-4cc2-9c3c-5d683a23a5c3" target="_blank" rel="noopener noreferrer"><img width="100%" alt="Capturing a bind on the wire with PowerShell" src="https://github.com/user-attachments/assets/68a8b721-eaf8-4cc2-9c3c-5d683a23a5c3" /></a>
 
-<img width="100%" alt="Zoom in on cryptography: who does the math" src="https://github.com/user-attachments/assets/c7e2efc1-db99-4d7b-8b01-01a38dbc6933" />
+<a href="https://github.com/user-attachments/assets/c7e2efc1-db99-4d7b-8b01-01a38dbc6933" target="_blank" rel="noopener noreferrer"><img width="100%" alt="Zoom in on cryptography: who does the math" src="https://github.com/user-attachments/assets/c7e2efc1-db99-4d7b-8b01-01a38dbc6933" /></a>
 
-<img width="100%" alt="Certificates in a session: every cryptographic component" src="https://github.com/user-attachments/assets/a81ec257-8151-46ec-88e9-c265df031df6" />
+<a href="https://github.com/user-attachments/assets/a81ec257-8151-46ec-88e9-c265df031df6" target="_blank" rel="noopener noreferrer"><img width="100%" alt="Certificates in a session: every cryptographic component" src="https://github.com/user-attachments/assets/a81ec257-8151-46ec-88e9-c265df031df6" /></a>
 
-<img width="100%" alt="TLS 1.3 and LDAP: what changes" src="https://github.com/user-attachments/assets/e8f0ad1f-9079-4f4a-a600-1aa61349a7e3" />
+<a href="https://github.com/user-attachments/assets/e8f0ad1f-9079-4f4a-a600-1aa61349a7e3" target="_blank" rel="noopener noreferrer"><img width="100%" alt="TLS 1.3 and LDAP: what changes" src="https://github.com/user-attachments/assets/e8f0ad1f-9079-4f4a-a600-1aa61349a7e3" /></a>
 
-<img width="100%" alt="Fun queries: ANR, matching rules and HOST" src="https://github.com/user-attachments/assets/126be314-8467-44e0-8b29-3ec842631087" />
+<a href="https://github.com/user-attachments/assets/126be314-8467-44e0-8b29-3ec842631087" target="_blank" rel="noopener noreferrer"><img width="100%" alt="Fun queries: ANR, matching rules and HOST" src="https://github.com/user-attachments/assets/126be314-8467-44e0-8b29-3ec842631087" /></a>
 
-<img width="100%" alt="AD query easter eggs and gotchas" src="https://github.com/user-attachments/assets/8492deac-630c-4740-a117-7e152cfd2efc" />
-
-
-
-
-
+<a href="https://github.com/user-attachments/assets/8492deac-630c-4740-a117-7e152cfd2efc" target="_blank" rel="noopener noreferrer"><img width="100%" alt="AD query easter eggs and gotchas" src="https://github.com/user-attachments/assets/8492deac-630c-4740-a117-7e152cfd2efc" /></a>
